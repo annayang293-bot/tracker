@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GT Seat Tracker UI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>GT Seat Tracker</h1>
+        <p>Track Fall 2026 class seats and keep them monitored until you remove them.</p>
+      </header>
+
+      <section class="panel panel-top">
+        <h2 class="subhead">Seat Change Notifications (Past 24 Hours)</h2>
+        <div id="notifRows" class="notif-list"></div>
+        <p id="notifEmptyText" class="empty">No 0-to-more-than-1 seat changes in the last 24 hours.</p>
+      </section>
+
+      <section class="layout">
+        <aside class="panel panel-controls">
+          <h2 class="subhead">Controls</h2>
+          <section class="controls">
+            <div class="row">
+              <label for="termInput">Term</label>
+              <input id="termInput" type="text" value="2026 Fall" />
+            </div>
+
+            <div class="row grow">
+              <label for="courseInput">Class Name or CRN</label>
+              <input id="courseInput" type="text" placeholder="CS 1331 or 12345" list="courseSuggestions" />
+              <datalist id="courseSuggestions"></datalist>
+            </div>
+
+            <div class="row">
+              <label for="sectionFilterInput">Section Filter</label>
+              <input id="sectionFilterInput" type="text" placeholder="A, B, 80351" />
+            </div>
+
+            <label class="row-inline">
+              <input id="showHiddenInput" type="checkbox" />
+              <span>Show hidden sections</span>
+            </label>
+            <div class="row-inline">
+              <span id="hiddenCountText">Hidden sections: 0</span>
+              <button id="unhideAllBtn" type="button" class="secondary small-btn">Unhide All</button>
+            </div>
+
+            <div class="actions">
+              <button id="addBtn" type="button">Track Class</button>
+              <button id="checkNowBtn" type="button" class="secondary">Check Now</button>
+              <button id="enableNotifBtn" type="button" class="secondary">Enable Notifications</button>
+              <button id="testNotifBtn" type="button" class="secondary">Test Notification</button>
+            </div>
+          </section>
+
+          <section class="statusBar">
+            <p id="statusText">Ready.</p>
+            <p id="pollText">Polling every 120s.</p>
+          </section>
+        </aside>
+
+        <section class="panel panel-tracks">
+          <h2 class="subhead">Tracked Classes</h2>
+          <div id="trackRows" class="track-list"></div>
+          <p id="emptyText" class="empty">No tracked classes yet.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
